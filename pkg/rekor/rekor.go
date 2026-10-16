@@ -197,7 +197,7 @@ func (c *Client) lookup(ctx context.Context, hash string, pem []byte, cert *x509
 // payload and the public key, but returned uuids of entries that matched
 // either.
 func (c *Client) findTLogEntriesByPK(ctx context.Context, pubKey []byte) (uuids []string, err error) {
-	params := index.NewSearchIndexParamsWithContext(ctx)
+	params := index.NewSearchIndexParams()
 	params.Query = &models.SearchIndex{}
 
 	params.Query.PublicKey = &models.SearchIndexPublicKey{
@@ -205,7 +205,7 @@ func (c *Client) findTLogEntriesByPK(ctx context.Context, pubKey []byte) (uuids 
 		Format:  conv.Pointer(models.SearchIndexPublicKeyFormatX509),
 	}
 
-	searchIndex, err := c.Index.SearchIndex(params)
+	searchIndex, err := c.Index.SearchIndexContext(ctx, params)
 	if err != nil {
 		return nil, err
 	}
