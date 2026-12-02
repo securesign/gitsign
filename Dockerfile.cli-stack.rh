@@ -13,10 +13,10 @@ RUN git config --global --add safe.directory /opt/app-root/src && \
     go mod download && \
     make -f Build.mak cross-platform
 
-FROM --platform=linux/amd64   quay.io/securesign/gitsign@sha256:81b57678c4d5cd204722f9138e632cbeaae74925375436ee74334aadde367e6b AS build-amd64
-FROM --platform=linux/arm64   quay.io/securesign/gitsign@sha256:addd4934cdcedc7718c4d899572450626f7dff91380702e97796cd00953a4c26 AS build-arm64
-FROM --platform=linux/ppc64le quay.io/securesign/gitsign@sha256:f231da26c7296b6ac62887e08b35870061eebfd8d08bbe07f95a497b7e593e6f AS build-ppc64le
-FROM --platform=linux/s390x   quay.io/securesign/gitsign@sha256:2bdcd8b83dcd1d6d21a31226b090f0050e6bfaed047cf3ea37b607718a382411 AS build-s390x
+FROM --platform=linux/amd64   quay.io/securesign/gitsign@sha256:38150e1e6697e1cfab4ea12159435af07384683cb6deba15d113bc8854c39ba5 AS build-amd64
+FROM --platform=linux/arm64   quay.io/securesign/gitsign@sha256:b237f0356c45a8f2d433e9ad26fe689872bb14c68a184ff908b37d0eb4529eae AS build-arm64
+FROM --platform=linux/ppc64le quay.io/securesign/gitsign@sha256:04d0b7b828add63c7a53185417c16ef2e0e9b2015f8a11eac3434de3f003e56d AS build-ppc64le
+FROM --platform=linux/s390x   quay.io/securesign/gitsign@sha256:9143cfe666a01ac228429cd74ff5b4fc43dd86342744f5ecb25de99b811922a6 AS build-s390x
 
 FROM registry.redhat.io/ubi9/go-toolset:9.9-1796061122@sha256:03becdb9dd4e40dc65cd68fdf2c97e3a9ea513ef68990de6438ce67909c62d5d AS packager
 USER root
